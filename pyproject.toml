@@ -1,0 +1,21 @@
+[project]
+name = "earnote"
+version = "0.2.0"
+description = "Turn a video, podcast episode or audio file into a timestamped Markdown transcript, transcribed on your own machine with whisper.cpp"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["yt-dlp"]
+
+[project.optional-dependencies]
+mac = ["mlx-audio", "senko"]
+
+[project.scripts]
+earnote = "earnote.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
