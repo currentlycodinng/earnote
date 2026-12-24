@@ -27,7 +27,8 @@ def chunks(groups, language):
     limit = CHUNK_CHARS["dense" if language in {"ja", "zh", "ko", "th"} else "default"]
     batch, size = [], 0
     for group in groups:
-        line = f"[{format_time(group[0]['start'])}] {join(group, language)}"
+        speaker = f" {group[0]['speaker']}:" if group[0].get("speaker") else ""
+        line = f"[{format_time(group[0]['start'])}]{speaker} {join(group, language)}"
         if batch and size + len(line) > limit:
             yield "\n".join(batch)
             batch, size = [], 0
@@ -40,14 +41,17 @@ def chunks(groups, language):
 def summarize(llm, groups, language, target):
     notes = [
         llm.ask(
-            f"Below is part of a transcript; each paragraph starts with its timestamp. List its main points in {target} "
-            "as short bullet points. Keep concrete names and numbers exactly as said. Start every bullet with the "
-            "[m:ss] timestamp of the paragraph it comes from. Output only the bullets.\n\n" + part
+            f"Below is part of a transcript; each paragraph starts with its timestamp, and with the speaker when more "
+            f"than one person talks. List its main points in {target} as short bullet points. Keep concrete names and "
+            "numbers exactly as said. When there are speakers, say who said or did what, using the speaker labels "
+            "or the names they use for each other. Start every bullet with the [m:ss] timestamp of the paragraph it "
+            "comes from. Output only the bullets.\n\n" + part
         )
         for part in chunks(groups, language)
     ]
     return llm.ask(
-        f"These are notes on consecutive parts of one recording. Write in {target}, using only what is in the notes, "
+        f"These are notes on consecutive parts of one recording. Write in {target}, using only what is in the notes "
+        "and keeping each point with the person it belongs to, "
         "and follow this template exactly:\n\n"
         "## Summary\n<one plain paragraph on what the recording says, with its concrete numbers>\n\n"
         "## Key points\n- [m:ss] <point>\n- [m:ss] <point>\n\n"

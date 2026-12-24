@@ -95,6 +95,11 @@ def test_chunks_split_long_transcripts_and_keep_timestamps():
     assert parts[1].startswith("[2:00]")
 
 
+def test_chunks_name_the_speaker_of_each_paragraph():
+    groups = [[s(0, "Hi.", "Speaker 1")], [s(5, "Hello.", "Speaker 2")], [s(9, "Solo.")]]
+    assert next(chunks(groups, "en")) == "[0:00] Speaker 1: Hi.\n[0:05] Speaker 2: Hello.\n[0:09] Solo."
+
+
 def test_label_splits_a_sentence_where_the_speaker_changes():
     words = [{"word": w, "start": i, "end": i + 0.9} for i, w in enumerate(["いや", "大丈夫", "です", "はい", "嬉しい", "です"])]
     sentence = {"start": 0, "end": 5.9, "text": "いや大丈夫ですはい嬉しいです。", "words": words}
