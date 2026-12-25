@@ -1,5 +1,5 @@
 from earnote.asr import split_sentences
-from earnote.llm import chunks
+from earnote.llm import LLM, chunks
 from earnote.note import format_time, link_timestamps, note_path, paragraphs, render, timestamp
 from earnote.speakers import label
 
@@ -119,3 +119,8 @@ def test_loose_llm_timestamps_are_linked_too():
     assert "[0:02](https://www.youtube.com/watch?v=abc&t=2s)" in linked
     assert "[6:51](https://www.youtube.com/watch?v=abc&t=411s)" in linked
     assert "1:2 ratio" in linked
+
+
+def test_reasoning_is_switched_off_only_for_ollama():
+    assert LLM("http://localhost:11434/v1", "m").ollama
+    assert not LLM("https://api.example.com/v1", "m").ollama

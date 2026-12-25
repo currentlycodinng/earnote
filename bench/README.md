@@ -41,7 +41,9 @@ Senko needs no Hugging Face token. Where a speaker change falls inside a sentenc
 
 ## Local LLM for --summary and --translate
 
-Only models already on the test machine could be tried (the connection was too slow for new downloads). On a 10 minute Japanese episode, qwen2.5:7b summarized and translated correctly apart from one merged number; llama3.1:8b turned 190,000 yen into "¥19 million" and 80,000 into 8,000, so it is not recommended. On a 10 minute English interview, qwen2.5:7b's summary got one claim wrong (it said AI would be the next platform after phones; the speaker said glasses). Treat local summaries as a rough guide and check against the transcript. Newer models (gemma4, qwen3.5) are untested.
+Only models already on the test machine could be tried (the connection was too slow for new downloads). On a 10 minute Japanese episode, qwen2.5:7b summarized and translated correctly apart from one merged number; llama3.1:8b turned 190,000 yen into "¥19 million" and 80,000 into 8,000, so it is not recommended. On a 10 minute English interview, qwen2.5:7b's summary got one claim wrong (it said AI would be the next platform after phones; the speaker said glasses). Treat local summaries as a rough guide and check against the transcript.
+
+A later retest with newer models, on the same English, Japanese and Dutch clips plus speaker-labelled transcripts, picked gemma4:26b as the default: it credited every point to the right speaker and gave the most detail. gemma4:12b was also accurate with less detail. qwen3:30b-a3b-instruct-2507 was accurate but garbled a name; qwen3.6:35b-a3b and qwen3.5:9b each misattributed or misread a detail. These models think before answering by default, which took 2 to 7 minutes per summary or timed out; with Ollama's `reasoning_effort: "none"` all of them took 13 to 39 seconds per 10 minute summary on an M-series Mac.
 
 ## Reproduce
 

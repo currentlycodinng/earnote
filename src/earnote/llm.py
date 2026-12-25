@@ -12,12 +12,15 @@ class LLM:
         self.url = url.rstrip("/") + "/chat/completions"
         self.model = model
         self.key = os.environ.get("EARNOTE_LLM_KEY")
+        self.ollama = ":11434/" in self.url
 
     def ask(self, prompt):
         headers = {"Content-Type": "application/json"}
         if self.key:
             headers["Authorization"] = f"Bearer {self.key}"
         body = {"model": self.model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2}
+        if self.ollama:
+            body["reasoning_effort"] = "none"
         request = urllib.request.Request(self.url, data=json.dumps(body).encode(), headers=headers)
         with urllib.request.urlopen(request, timeout=600) as response:
             return json.load(response)["choices"][0]["message"]["content"].strip()

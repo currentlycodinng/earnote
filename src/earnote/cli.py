@@ -30,7 +30,7 @@ def parse(argv):
     parser.add_argument("--translate", action="store_true", help="add an LLM translation under every paragraph")
     parser.add_argument("--to", default="English", help="language for --summary and --translate (default: English)")
     parser.add_argument("--llm-url", default=os.environ.get("EARNOTE_LLM_URL", "http://localhost:11434/v1"), help="OpenAI-compatible endpoint (default: $EARNOTE_LLM_URL or local Ollama)")
-    parser.add_argument("--llm-model", default=os.environ.get("EARNOTE_LLM_MODEL", "qwen2.5:7b"), help="model name at that endpoint (default: $EARNOTE_LLM_MODEL or qwen2.5:7b)")
+    parser.add_argument("--llm-model", default=os.environ.get("EARNOTE_LLM_MODEL", "gemma4:26b"), help="model name at that endpoint (default: $EARNOTE_LLM_MODEL or gemma4:26b)")
     return parser.parse_args(argv)
 
 

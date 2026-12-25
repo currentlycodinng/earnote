@@ -76,7 +76,7 @@ earnote SOURCE [-o OUT_DIR] [-l LANGUAGE] [--engine auto|cohere|cohere-nano|whis
 
 ### Summary and translation
 
-`--summary` adds a summary and key points with timestamps, and `--translate` adds a translation under every paragraph, both in English unless you pass `--to`. They call any OpenAI-compatible chat endpoint, by default a local [Ollama](https://ollama.com) with `qwen2.5:7b`:
+`--summary` adds a summary and key points with timestamps, and `--translate` adds a translation under every paragraph, both in English unless you pass `--to`. They call any OpenAI-compatible chat endpoint, by default a local [Ollama](https://ollama.com) with `gemma4:26b` (about 17 GB, `ollama pull gemma4:26b`; on a Mac with less memory try `gemma4:12b`). With Ollama, earnote turns the model's thinking step off, which keeps a 10 minute episode at about 15 to 30 seconds:
 
 ```
 earnote "https://www.youtube.com/watch?v=..." --summary --translate
