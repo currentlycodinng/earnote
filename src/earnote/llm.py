@@ -42,20 +42,24 @@ def chunks(groups, language):
 
 
 def summarize(llm, groups, language, target):
+    if any(group[0].get("speaker") for group in groups):
+        layout = "each paragraph starts with its timestamp and its speaker"
+        who = "Say who said or did what, using the speaker labels or the names they use for each other."
+    else:
+        layout = "each paragraph starts with its timestamp; there are no speaker labels"
+        who = ("Refer to people only by the names they use. Never write \"the speaker\", \"the second speaker\" "
+               "or similar, and do not assume a change of paragraph means a change of speaker.")
     notes = [
         llm.ask(
-            f"Below is part of a transcript; each paragraph starts with its timestamp, and with the speaker when more "
-            f"than one person talks. List its main points in {target} as short bullet points. Keep concrete names and "
-            "numbers exactly as said. When there are speakers, say who said or did what, using the speaker labels "
-            "or the names they use for each other. Start every bullet with the [m:ss] timestamp of the paragraph it "
-            "comes from. Output only the bullets.\n\n" + part
+            f"Below is part of a transcript; {layout}. List its main points in {target} as short bullet points. "
+            f"Keep concrete names and numbers exactly as said. {who} Start every bullet with the [m:ss] timestamp "
+            "of the paragraph it comes from. Output only the bullets.\n\n" + part
         )
         for part in chunks(groups, language)
     ]
     return llm.ask(
-        f"These are notes on consecutive parts of one recording. Write in {target}, using only what is in the notes "
-        "and keeping each point with the person it belongs to, "
-        "and follow this template exactly:\n\n"
+        f"These are notes on consecutive parts of one recording. Write in {target}, using only what is in the notes. "
+        f"{who} Follow this template exactly:\n\n"
         "## Summary\n<one plain paragraph on what the recording says, with its concrete numbers>\n\n"
         "## Key points\n- [m:ss] <point>\n- [m:ss] <point>\n\n"
         "Give 5 to 8 key points, the most important ones only, each starting with the [m:ss] timestamp from the notes. "
